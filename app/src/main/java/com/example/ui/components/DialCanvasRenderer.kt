@@ -221,11 +221,10 @@ object DialCanvasRenderer {
     paint.strokeWidth = (radius * 0.008f).coerceAtLeast(0.8f)
     canvas.drawCircle(cx, cy, pinRadius, paint)
 
-    // Optional soft OLED desk dim overlay on dial
+    // Optional soft OLED desk dim overlay on dial (set color before alpha, or atomic ARGB)
     if (oledDimmed) {
       paint.style = Paint.Style.FILL
-      paint.alpha = 115
-      paint.color = android.graphics.Color.BLACK
+      paint.color = android.graphics.Color.argb(90, 0, 0, 0)
       canvas.drawCircle(cx, cy, radius, paint)
     }
   }
