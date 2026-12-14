@@ -1,0 +1,6 @@
+{
+  "name": "Farhan's lab project",
+  "description": "Multi-region analog world clock with automatic day/night dials, full-screen display mode, and screen-adaptive parallel grid layout.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
