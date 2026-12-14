@@ -231,10 +231,32 @@ WorldClockWidgetProvider ──► ClockPreferencesRepository + RegionCatalog �
   - **Google Play Store** (Phones, Tablets, Foldables, Android TV / Google TV)
   - **Samsung Galaxy Store** (Android phones, tablets, foldables — *note: Samsung Smart TVs run Tizen OS, not Android*)
   - **Amazon Appstore** (Fire Tablets & Fire TV)
-- [ ] **Monetization:** Recommend **Free + One-Time Pro Unlock** (or Paid up-front `$1.99–$2.99` on Organization account). If supporting Samsung/Amazon stores with in-app purchases, abstract billing behind a clean `BillingManager` interface so each store's billing SDK can plug in cleanly.
+- [ ] **Monetization & Tier Architecture (`BillingManager` abstraction for Google Play / Samsung IAP / Amazon IAP):**
+  - **Free Core Tier (Zero Permissions, Offline):** Multi-region analog clocks, Sunrise/Sunset Day & Night dials, custom clock names, configurable Day/Date/Month dial windows, Keep Screen On, OLED Desk Mode, basic Time-Scrubber, and 1 home-screen widget.
+  - **Pro / Executive Tier (Paid Per Store Account — One-Time Unlock `$4.99–$9.99` or Annual Pass):** Outer-Bezel Calendar Rim Marks (with Sun/Moon badges), Team Working Hours & Workweek Status, Golden Overlap + One-Tap Copy Summary, Public Holiday Awareness, Saved Workspaces, Multiple Widgets, and Executive Full-Screen TV Wall Mode.
+  - **Office / Enterprise Tier (Future B2B Expansion):** Commercial Office/Lobby TV Display License (`$19.99–$49.99`) and/or Cloud-Synced Shared Team Workspaces (`$2–$4/seat/mo` via Firebase/Firestore where admins push team clocks, office hours, and holidays across an entire company + Managed Google Play distribution).
 
-### Phase 4 — Future Feature Backlog
+### Phase 4 — Pro / Executive Features (Paid Tier)
+- [ ] **Outer-Bezel Calendar Rim Marks (Design #1 — Approved Visual Direction):**
+  - Render rounded colored event arcs **strictly outside** the watch dial border (all 60 minute tick marks remain 100% unobstructed).
+  - Add tiny circular **Sun** (daytime/AM) and **Moon** (evening/night) badges on arcs so 12-hour dials show morning vs. evening events clearly with zero text clutter.
+  - Add concentric inner/outer tracks for overlapping or multiple calendars, with `2°` micro-gaps between back-to-back 15m/30m meetings and minimum visible pill size for 15m slots.
+  - **Phase 4A (Phones & Tablets):** Integrate Android's `CalendarContract` (`READ_CALENDAR` optional runtime toggle) to read synced **Google, Samsung, Outlook/Exchange, and DAVx⁵/CalDAV** calendars offline with per-calendar toggles and colors.
+  - **Phase 4B (TVs, Apple iCloud & Locked Work Outlook):** Add read-only `.ics` feed URL import.
+- [ ] **Team Overlap & Availability Window ("Who Can I Call Right Now?"):**
+  - Let users set working hours per custom-named clock/office (e.g., `"9 AM – 6 PM"`, or custom workdays like Mon–Fri vs. Sun–Thu in Middle East offices).
+  - Show a subtle status pill/arc (`In Office`, `Starting Soon`, `After Hours`, `Weekend / Holiday`) and highlight the **Golden Overlap Window** across all active clocks while dragging the **Meeting Time-Scrubber**.
+- [ ] **One-Tap Meeting Invite Summary:**
+  - Copy/share exact converted times from the Time-Scrubber (e.g., `"Sync Proposal: New York 9:00 AM · London 2:00 PM · Karachi 7:00 PM"`).
+- [ ] **Local Public Holidays & Weekend Awareness:**
+  - Offline holiday/weekend flag per region so managers don't accidentally book meetings on another country's weekend or national holiday.
+- [ ] **Custom Team Profiles / "Workspaces":**
+  - Switchable saved clock sets (e.g., `"Executive Board"`, `"Engineering Teams"`, `"Market Hours"`, `"Travel Mode"`).
+
+### Phase 5 — Enterprise Sync, Visual Polish & Backlog
+- [ ] **Personal Cross-Device Sync (Included in Pro / Account-Linked):** Optional Google Sign-In + Firestore sync (with in-app account deletion), or zero-login Export/Import config code.
+- [ ] **Enterprise Shared Team Workspaces (B2B Per-Seat Tier):** Admin-managed workspace templates pushed across team members' phones, tablets, and office wall TVs.
+- [ ] Optional **24-Hour Solar Horizon Dial** mode in Dial Settings (widening/shrinking daylight hemisphere driven by `SolarCalculator`).
 - [ ] Optional curated dial aesthetics (e.g., Bauhaus, Railway/Swiss, Dark Brass, Minimalist).
-- [ ] Quick share / copy meeting overlap summary from the Time-Scrubber (e.g., `"NY 9:00 AM · London 2:00 PM · Dubai 6:00 PM"`).
 - [ ] Optional Pomodoro / Focus countdown ring around the selected full-screen clock.
 - [ ] Tablet / Desktop multi-pane layout polish for large external monitors.
